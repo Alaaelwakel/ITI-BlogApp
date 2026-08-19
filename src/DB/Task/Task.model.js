@@ -6,6 +6,7 @@ const taskSchema = new Schema(
     title: {
       type: String,
       required: [true, "Title is required"],
+      unique: true,
       trim: true,
     },
     description: {
@@ -14,17 +15,31 @@ const taskSchema = new Schema(
     },
     status: {
       type: String,
-      enum: ["pending", "in-progress", "completed"],
-      default: "pending",
+      enum: {
+        values: ["created", "in progress", "done"],
+        message: "{VALUE} is not a valid status",
+      },
+      default: "created",
     },
     priority: {
-      type: String,
-      enum: ["low", "medium", "high"],
-      default: "medium",
+      type: Number,
+      min: [1, "priority must be at least 1"],
+      max: [10, "priority must be at most 10"],
+      default: 5,
     },
     dueDate: {
       type: Date,
     },
+    assignedTo: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+    },
+    collaborators: [
+      {
+        type: Schema.Types.ObjectId,
+        ref: "User",
+      },
+    ],
   },
   {
     timestamps: true,
