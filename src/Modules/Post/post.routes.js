@@ -5,9 +5,12 @@ import {
   updatePostValidation,
 } from "./post.validation.js";
 import validate from "../../Middlewares/validation.middleware.js";
+import { protect } from "../../Middlewares/auth.middleware.js";
 import commentRoutes from "../Comment/comment.routes.js";
 
 const router = express.Router();
+
+router.use(protect);
 
 router.get("/", pc.getAllPosts);
 router.post("/", createPostValidation, validate, pc.createPost);
